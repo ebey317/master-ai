@@ -4,7 +4,8 @@ sensei_mcp_server.py — Sensei MCP for Claude Code (secretary-mode).
 
 Six tools: chat, browse, click, fill, read, search.
 3-tool limit only applies when local 7B is the brain. Max account = no limit.
-JSON-RPC over stdio. Talks to the Sensei bridge at 127.0.0.1:8080.
+JSON-RPC over stdio. Talks to the Sensei bridge at 127.0.0.1:8791
+(moved off 8080 2026-08-21 — that port belongs to Pupil's stt_server.py).
 """
 
 import json
@@ -18,7 +19,7 @@ import urllib.error
 import urllib.parse
 from typing import Optional, Tuple, Iterator
 
-BRIDGE = "http://127.0.0.1:8080"
+BRIDGE = os.environ.get("BRIDGE_URL", "http://127.0.0.1:8791")
 CDP_URL = os.environ.get("CDP_URL", "http://127.0.0.1:9222")
 DEFAULT_SESSION = "mcp-default"
 WAIT_SECONDS = 30
@@ -273,7 +274,7 @@ def tool_fill(args):
     text = str(args.get("text") or "")
     if not where:
         return {"content": [{"type": "text", "text": "fill: where is required"}]}
-    out = _dispatch("BROWSER_FILL", {"target": where, "value": text})
+    out = _dispatch("BROWSER_FILL", {"target": json.dumps({"selector": where, "value": text, "overwrite": True})})
     rep = f"fill '{where}' = {text[:60]} -> {json.dumps(out)[:400]}"
     return {"content": [{"type": "text", "text": rep}]}
 
