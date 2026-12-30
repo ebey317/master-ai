@@ -1,6 +1,6 @@
 # Master AI — Local-First Agent Stack
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: All rights reserved](https://img.shields.io/badge/License-All%20rights%20reserved-red.svg)](LICENSE)
 
 > A modular AI agent runtime that routes tasks between local Ollama models and cloud APIs — with persistent state, typed action envelopes, safety gates, and subagent orchestration. Runs standalone on your hardware. No cloud account required for local mode.
 
@@ -229,4 +229,4 @@ All subagent outputs are inert structured JSON — never executable directives.
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
+Copyright © 2026 Master AI (Elijah Wilkins). All rights reserved. See [LICENSE](LICENSE).
